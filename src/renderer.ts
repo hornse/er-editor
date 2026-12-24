@@ -575,7 +575,7 @@ function drawNode(
       if (node.attributeType === "key") {
         return `  <g id="node_${node.id}" ${gAttr}>
     <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="chen-attribute-key" ${styleAttr} />
-    <text x="${x}" y="${y}" class="chen-text chen-attribute-key-text" ${textStyleAttr}>${label}</text>
+    <text x="${x}" y="${y}" class="chen-text chen-attribute-key-text" text-decoration="underline" ${textStyleAttr}>${label}</text>
     ${ports}  </g>\n`;
       } else if (node.attributeType === "weak_key") {
         // SVG text-decoration does not support dashed underlines easily.

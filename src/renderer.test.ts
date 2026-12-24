@@ -160,4 +160,20 @@ describe("Chen ER Renderer Tests", () => {
     expect(Number(width)).toBeGreaterThan(150);
     expect(Number(height)).toBeGreaterThan(150);
   });
+
+  test("Should underline primary keys in Chen notation only", () => {
+    const dsl = (notation: string) => `
+      chenER
+      notation ${notation}
+      entity Customer {
+        id key
+        name
+      }
+    `;
+    const underlined = (svg: string) =>
+      Array.from(svg.matchAll(/<text[^>]*text-decoration="underline"[^>]*>([^<]*)<\/text>/g), (m) => m[1]);
+
+    expect(underlined(render(dsl("chen")))).toEqual(["id"]);
+    expect(underlined(render(dsl("heuser")))).toEqual([]);
+  });
 });
