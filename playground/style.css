@@ -872,6 +872,8 @@ body.neutral .about-license-tag {
   overflow: hidden;
   position: relative;
   z-index: 1;
+  /* Finger gestures belong to the editor here, not to scrolling or page zoom */
+  touch-action: none;
 }
 
 .canvas-preview svg,

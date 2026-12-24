@@ -1426,7 +1426,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Update line and label positions during mousemove drag
+  // Update line and label positions during pointer drag
   function updateConnectedLinesDuringDrag(dx: number, dy: number) {
     if (diagramKind === "logical") {
       updateLogicalEdgesDuringDrag(dx, dy);
@@ -1529,13 +1529,41 @@ document.addEventListener("DOMContentLoaded", () => {
     return [dx, dy];
   }
 
-  // Bind Mouse & Drag Events to SVG Canvas Elements
+  // Only one pointer drives a canvas gesture; further fingers are ignored until it ends
+  let activePointerId: number | null = null;
+  let activePointerType = "";
+
+  preview.addEventListener("pointerdown", (e: PointerEvent) => {
+    if (activePointerId !== null && activePointerId !== e.pointerId) {
+      // A new primary pointer of the same type means the old one ended without telling us
+      const previousIsGone = e.isPrimary && e.pointerType === activePointerType;
+      if (!previousIsGone) {
+        e.stopPropagation();
+        return;
+      }
+      cancelCanvasGesture();
+    }
+    activePointerId = e.pointerId;
+    activePointerType = e.pointerType;
+
+    // Touch events stick to the element first hit, and re-rendering removes that
+    // element. Bind them to the container, which stays. A mouse needs no capture,
+    // it would only lose the hover state of the nodes.
+    if (e.pointerType !== "mouse") preview.setPointerCapture(e.pointerId);
+  }, true);
+
+  // For a mouse, focus change and text selection hang on mousedown, not on pointerdown
+  preview.addEventListener("mousedown", (e: MouseEvent) => {
+    if (isPanning || isMarquee) e.preventDefault();
+  });
+
+  // Bind Pointer & Drag Events to SVG Canvas Elements
   function bindCanvasEvents() {
     const svgEl = preview.querySelector("svg");
     if (!svgEl) return;
 
     // Canvas click (to add new nodes)
-    svgEl.addEventListener("mousedown", (e: MouseEvent) => {
+    svgEl.addEventListener("pointerdown", (e: PointerEvent) => {
       const target = e.target as SVGElement;
       
       // If clicking inside a node or connection port, let their handlers handle it
@@ -1660,7 +1688,6 @@ document.addEventListener("DOMContentLoaded", () => {
         panStartY = e.clientY - panY;
         preview.parentElement?.classList.add("is-panning");
         preview.style.cursor = "grabbing";
-        e.preventDefault();
       } else if (activeTool === "select") {
         // Start Marquee Selection Box
         isMarquee = true;
@@ -1685,7 +1712,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const container = svgEl.querySelector("#viewport-g") || svgEl;
         container.appendChild(marqueeRectEl);
-        e.preventDefault();
       }
     });
 
@@ -1695,7 +1721,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const id = nodeGroup.getAttribute("data-id") || "";
       const type = nodeGroup.getAttribute("data-type") || "";
 
-      nodeGroup.addEventListener("mousedown", (e: MouseEvent) => {
+      nodeGroup.addEventListener("pointerdown", (e: PointerEvent) => {
         e.stopPropagation();
         const target = e.target as SVGElement;
         
@@ -1706,7 +1732,6 @@ document.addEventListener("DOMContentLoaded", () => {
           panStartY = e.clientY - panY;
           preview.parentElement?.classList.add("is-panning");
           preview.style.cursor = "grabbing";
-          e.preventDefault();
           return;
         }
 
@@ -1893,7 +1918,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const relId = edgeGroup.getAttribute("data-id") || "";
       const edgeKind = edgeGroup.getAttribute("data-edge-kind") || "";
 
-      edgeGroup.addEventListener("mousedown", (e: MouseEvent) => {
+      edgeGroup.addEventListener("pointerdown", (e: PointerEvent) => {
         e.stopPropagation();
         selectedIds.clear();
         selectedId = null;
@@ -1925,8 +1950,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Global mouse move Listener for drag translations and link guide lines
-  window.addEventListener("mousemove", (e: MouseEvent) => {
+  // Global pointer move Listener for drag translations and link guide lines
+  window.addEventListener("pointermove", (e: PointerEvent) => {
+    if (e.pointerId !== activePointerId) return;
     if (isDragging && draggedNodes.length > 0) {
       const currentPt = getSVGPoint(e);
       const rawDx = currentPt.x - dragStartX;
@@ -2025,8 +2051,57 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Global mouse up Listener to finalize drags and links
-  window.addEventListener("mouseup", (e: MouseEvent) => {
+  function endPanning() {
+    if (!isPanning) return;
+    isPanning = false;
+    preview.parentElement?.classList.remove("is-panning");
+    if (activeTool === "pan" || isSpacePressed) {
+      preview.style.cursor = "grab";
+    } else {
+      preview.style.cursor = "default";
+    }
+  }
+
+  // Drops the running gesture without changing the diagram
+  function cancelCanvasGesture() {
+    activePointerId = null;
+
+    if (isDragging) {
+      isDragging = false;
+      updateConnectedLinesDuringDrag(0, 0);
+      for (const dn of draggedNodes) {
+        dn.group.removeAttribute("transform");
+      }
+      draggedNodes = [];
+      dragLogicalBaseGraph = null;
+    }
+
+    if (isMarquee) {
+      marqueeRectEl?.remove();
+      marqueeRectEl = null;
+      isMarquee = false;
+      renderInspector();
+    }
+
+    if (isDrawingLink) {
+      guideLine?.remove();
+      guideLine = null;
+      isDrawingLink = false;
+    }
+
+    endPanning();
+  }
+
+  // The system took the pointer away (palm, system gesture, app switch)
+  window.addEventListener("pointercancel", (e: PointerEvent) => {
+    if (e.pointerId === activePointerId) cancelCanvasGesture();
+  });
+
+  // Global pointer up Listener to finalize drags and links
+  window.addEventListener("pointerup", (e: PointerEvent) => {
+    if (e.pointerId !== activePointerId) return;
+    activePointerId = null;
+
     if (isDragging && draggedNodes.length > 0) {
       isDragging = false;
       for (const dn of draggedNodes) {
@@ -2280,15 +2355,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    if (isPanning) {
-      isPanning = false;
-      preview.parentElement?.classList.remove("is-panning");
-      if (activeTool === "pan" || isSpacePressed) {
-        preview.style.cursor = "grab";
-      } else {
-        preview.style.cursor = "default";
-      }
-    }
+    endPanning();
   });
 
   // 4. Render Properties Inspector
