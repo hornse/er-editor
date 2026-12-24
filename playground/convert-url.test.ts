@@ -73,7 +73,7 @@ describe("parseConvertHash & buildConvertUrl", () => {
     expect(reqPng!.scale).toBe(2);
     expect(reqPng!.filename).toBe("neko-diagram");
     expect(reqPng!.download).toBe(true);
-    expect(reqPng!.dialect).toBe("postgresql");
+    expect(reqPng!.dialect).toBe("mysql");
     expect(reqPng!.parseError).toBeUndefined();
     expect(decodeDslFromBase64(reqPng!.rawIn)).toBe(dsl);
 

@@ -191,12 +191,12 @@ export function generateDiagramSql(
   const kind = detectDiagramKind(code);
   if (kind === "logical") {
     const ast = parseLogicalDSL(code);
-    const effectiveDialect: SqlDialect = dialect || ast.config.dialect || "postgresql";
+    const effectiveDialect: SqlDialect = dialect || ast.config.dialect || "mysql";
     const sql = generateSQL(ast, { dialect: effectiveDialect, includeIfNotExists: true });
     return { sql, dialect: effectiveDialect, convertedFromConceptual: false };
   }
 
-  const effectiveDialect: SqlDialect = dialect || "postgresql";
+  const effectiveDialect: SqlDialect = dialect || "mysql";
   const conceptualAst = parseDSL(code);
   const converted = convertConceptualToLogical(conceptualAst);
   const sql = generateSQL(converted.ast, { dialect: effectiveDialect, includeIfNotExists: true });

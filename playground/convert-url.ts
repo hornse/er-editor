@@ -147,7 +147,7 @@ export function parseConvertHash(hash: string): ConvertRequest | null {
 
   const dialectParam = params.get("dialect")?.trim().toLowerCase() as ConvertSqlDialect | undefined;
   const dialectExplicit = Boolean(dialectParam && VALID_DIALECTS.has(dialectParam));
-  const dialect: ConvertSqlDialect = dialectExplicit ? dialectParam! : "postgresql";
+  const dialect: ConvertSqlDialect = dialectExplicit ? dialectParam! : "mysql";
 
   let scale = 2;
   const scaleParam = params.get("scale");

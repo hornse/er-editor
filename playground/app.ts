@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let sqlDialect: SqlDialect =
     savedSqlDialectInit === "postgresql" || savedSqlDialectInit === "mysql" || savedSqlDialectInit === "sqlite"
       ? savedSqlDialectInit
-      : "postgresql";
+      : "mysql";
   const prefRowSpacing = document.getElementById("pref-row-spacing") as HTMLDivElement;
   const prefRowLogicalNotation = document.getElementById("pref-row-logical-notation") as HTMLDivElement;
   const diagramModeBadge = document.getElementById("diagram-mode-badge") as HTMLSpanElement;
@@ -4946,7 +4946,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateSqlPreview() {
     if (diagramKind !== "logical" || !parsedAST) return;
-    const dialect = (sqlDialectSelect?.value as SqlDialect) || sqlDialect || "postgresql";
+    const dialect = (sqlDialectSelect?.value as SqlDialect) || sqlDialect || "mysql";
     const onDelete = (sqlOnDeleteSelect?.value as SqlOnDeleteAction) || "NO ACTION";
     const includeIfNotExists = Boolean(sqlChkIfNotExists?.checked);
     const includeDropTables = Boolean(sqlChkDrop?.checked);
@@ -5008,7 +5008,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sqlBtnDownload?.addEventListener("click", () => {
     if (!latestGeneratedSql) return;
-    const dialect = sqlDialectSelect?.value || "postgresql";
+    const dialect = sqlDialectSelect?.value || "mysql";
     const blob = new Blob([latestGeneratedSql], { type: "text/sql;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

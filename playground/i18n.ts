@@ -705,13 +705,13 @@ export const translations = {
 
 export const MINIMAL_HEADER_PT = `chenER
 tema default
-notacao heuser
+notacao chen
 layout_atributos manual
 `;
 
 export const MINIMAL_HEADER_EN = `chenER
 theme default
-notation heuser
+notation chen
 attribute_layout manual
 `;
 
