@@ -585,11 +585,6 @@ export function generateSQL(ast: LogicalAST, options: SqlGenerateOptions = {}): 
     return lines.join("\n") + "\n";
   }
 
-  if (dialect === "sqlite") {
-    lines.push("");
-    lines.push("PRAGMA foreign_keys = ON;");
-  }
-
   const fkMap = new Map<string, GroupedFkConstraint[]>();
   for (const table of ast.tables) {
     fkMap.set(table.id, resolveTableForeignKeys(table, ast));
