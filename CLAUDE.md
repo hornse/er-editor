@@ -36,3 +36,14 @@ nicht aufsammelt. Fehlen die Browser: `npx playwright install chromium webkit`.
 - `src/` — Sprache, Anordnung, SVG-Ausgabe; `src/logical/` relationales
   Modell und SQL-Export
 - `playground/` — die Oberfläche, die Zeichenfläche steckt in `app.ts`
+
+## Abweichungen vom Original
+
+Die README-Dateien sind die des Originals und nennen in diesen Punkten noch
+den alten Stand:
+
+- Zeichenfläche auf Pointer-Ereignissen, `touch-action: none` nur dort
+- Systemschriften, keine Anfrage an fremde Rechner
+- Vorgaben: Notation `chen`, SQL-Dialekt `mysql`
+- Primärschlüssel in Chen-Notation unterstrichen
+- SQLite-Export ohne `PRAGMA foreign_keys = ON;` (die SQL-IDE lehnt sie ab)
