@@ -121,7 +121,7 @@ const LOGICAL_THEMES: Record<string, string> = {
 const LOGICAL_BASE_STYLES = `
   svg.logical-er-diagram {
     background-color: var(--logical-bg);
-    font-family: 'Outfit', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   svg.logical-er-diagram.interactive {
     background-color: transparent !important;
@@ -215,7 +215,7 @@ const LOGICAL_BASE_STYLES = `
   }
   .logical-col-type {
     fill: var(--logical-type-text);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 11px;
     text-anchor: end;
     dominant-baseline: middle;
@@ -226,7 +226,7 @@ const LOGICAL_BASE_STYLES = `
   }
   .logical-badge-pk-text {
     fill: var(--logical-pk-text);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 9px;
     font-weight: 700;
     text-anchor: middle;
@@ -238,7 +238,7 @@ const LOGICAL_BASE_STYLES = `
   }
   .logical-badge-fk-text {
     fill: var(--logical-fk-text);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 9px;
     font-weight: 700;
     text-anchor: middle;
@@ -247,7 +247,7 @@ const LOGICAL_BASE_STYLES = `
   }
   .logical-flag-text {
     fill: var(--logical-flag-text);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 9px;
     font-weight: 600;
     text-anchor: end;
@@ -320,7 +320,7 @@ const LOGICAL_BASE_STYLES = `
   }
   .logical-card-label {
     fill: var(--logical-line-text);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 11px;
     font-weight: 600;
     text-anchor: middle;

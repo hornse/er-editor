@@ -105,7 +105,7 @@ const THEMES: Record<string, string> = {
 const BASE_STYLES = `
   svg.chen-er-diagram {
     background-color: var(--chen-bg);
-    font-family: 'Outfit', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   svg.chen-er-diagram.interactive {
     background-color: transparent !important;

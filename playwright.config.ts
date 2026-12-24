@@ -10,6 +10,7 @@ export default defineConfig({
   forbidOnly: true,
   fullyParallel: true,
   workers: 4,
+  expect: { timeout: 2500 },
   reporter: "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
