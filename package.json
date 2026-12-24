@@ -13,7 +13,8 @@
     "build": "npm run build:lib && npm run build:playground",
     "test": "vitest run",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist-playground"
+    "deploy": "gh-pages -d dist-playground",
+    "test:e2e": "playwright test"
   },
   "keywords": [
     "er",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@codemirror/language": "^6.13.1",
     "@lezer/highlight": "^1.2.5",
+    "@playwright/test": "1.58.2",
     "@types/dagre": "^0.7.48",
     "codemirror": "^6.0.2",
     "typescript": "^5.4.5",
