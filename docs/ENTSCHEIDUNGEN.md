@@ -20,3 +20,8 @@ Dateien werden später in die Begleitseite kopiert.
 Vor einer Veröffentlichung muss die Lizenz des Originals als Datei belegt
 sein. Stand `c4b069b`: `package.json` und die README nennen MIT und verweisen
 auf eine Lizenzdatei, im Repo liegt aber keine.
+
+## E4 — Eigener Chat, Begleitseite erst nach E3 (26.12.2026, Sebastian)
+
+Der ER-Editor hat einen eigenen Chat. Die Begleitseite übernimmt nur den
+gebauten Stand, und erst, wenn E3 erfüllt ist.
